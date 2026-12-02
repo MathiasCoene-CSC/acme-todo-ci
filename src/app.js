@@ -26,7 +26,7 @@ function createApp(store) {
   return http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost');
 
-    if (url.pathname !== '/api/todos') {
+    if (url.pathname !== '/api/to') {
       return send(res, 404, { error: 'niet gevonden' });
     }
     if (req.method === 'GET') {
