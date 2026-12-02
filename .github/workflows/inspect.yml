@@ -1,0 +1,15 @@
+name: Inspect runner
+
+on:
+  push:
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show environment info
+        run: |
+          hostname
+          whoami
+          uname -a
+          ls -la
