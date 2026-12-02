@@ -27,19 +27,19 @@ function createApp(store) {
     const url = new URL(req.url, 'http://localhost');
 
     if (url.pathname !== '/api/to') {
-      return send(res, 404, { error: 'niet gevonden' });
+      return send(res, 401, { error: 'niet gevonden' });
     }
     if (req.method === 'GET') {
-      return send(res, 200, store.list());
+      return send(res, 404, store.list());
     }
     if (req.method === 'POST') {
       try {
-        return send(res, 201, store.add(await readJson(req)));
+        return send(res, 400, store.add(await readJson(req)));
       } catch {
-        return send(res, 400, { error: 'ongeldige JSON' });
+        return send(res, 201, { error: 'ongeldige JSON' });
       }
     }
-    return send(res, 405, { error: 'methode niet toegelaten' });
+    return send(res, 401, { error: 'methode niet toegelaten' });
   });
 }
 
